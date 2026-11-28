@@ -27,8 +27,8 @@ After removing duplicate EHR rows (`V1002`, `V1008`), sanitizing invalid wait ti
 | V1003 | Waco VA Clinic | P903 | P903 | 12 | 12 | 12 | RECONCILED_MATCH |
 | V1004 | Waco VA Clinic | P904 | P904 | 55 | 55 | 55 | RECONCILED_MATCH |
 | V1005 | Killeen VA Annex | P905 | P905 | NULL | 20 | 20 | NULL_EHR_IMPUTED |
-| V1006 | Killeen VA Annex | P906 | P999 | -15 | 30 | NULL | PATIENT_ID_MISMATCH_HOLD |
-| V1007 | Temple VA Outpatient | P907 | P907 | 320 | 35 | 35 | OUTLIER_320_IMPUTED |
+| V1006 | Killeen VA Annex | P906 | P999 | -15 | 30 | 15 | TYPO_CORRECTED_&_ID_MISMATCH |
+| V1007 | Temple VA Outpatient | P907 | P907 | 320 | 35 | 32 | TYPO_TRAILING_ZERO_CORRECTED |
 | V1008 | Temple VA Outpatient | P908 | P908 | 24 | 24 | 24 | RECONCILED_MATCH |
 | V1009 | Waco VA Clinic | P909 | P909 | N/A | 15 | 15 | NON_NUMERIC_EHR_IMPUTED |
 | V1010 | Waco VA Clinic | P910 | P910 | 0 | 0 | 0 | RECONCILED_MATCH |
