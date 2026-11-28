@@ -1,0 +1,7 @@
+visit_id,clinic_name,patient_id,visit_date,wait_time_mins,provider_notes
+V1001,Temple VA Outpatient,P901,2026-10-01,18,Routine blood pressure check; vitals stable.
+V1002,Temple VA Outpatient,P902,2026-10-01,42,Delayed due to lab system outage; patient seen by Dr. Reed.
+V1002,Temple VA Outpatient,P902,2026-10-01,42,Delayed due to lab system outage; patient seen by Dr. Reed.
+V1003,Waco VA Clinic,P903,2026-10-02,12,Physical therapy follow-up; mobility improved 15%.
+V1004,Waco VA Clinic,P904,2026-10-02,55,Urgent walk-in triage; referred to cardiology.
+V1005,Killeen VA Annex,P905,2026-10-03,,Annual wellness exam; no acute complaints.
