@@ -18,7 +18,7 @@ This project demonstrates an end-to-end analytical and quality assurance workflo
 ## Sample Outputs (Before & After QA)
 
 ### 1. SQL Reconciled Output Table
-After removing duplicate EHR rows (`V1002`, `V1008`), sanitizing invalid wait times, and joining both systems, the SQL query produces this authoritative audit table:
+After removing duplicate EHR rows (`V1002`, `V1008`), repairing clerk data-entry typos (`-15` -> `15`, `320` -> `32`), and joining both systems, the SQL query produces this authoritative audit table:
 
 | reconciled_visit_id | clinic_name | ehr_patient_id | portal_patient_id | raw_ehr_wait | portal_wait_mins | audited_wait_mins | reconciliation_status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -26,18 +26,16 @@ After removing duplicate EHR rows (`V1002`, `V1008`), sanitizing invalid wait ti
 | V1002 | Temple VA Outpatient | P902 | P902 | 42 | 25 | 42 | WAIT_TIME_DISCREPANCY |
 | V1003 | Waco VA Clinic | P903 | P903 | 12 | 12 | 12 | RECONCILED_MATCH |
 | V1004 | Waco VA Clinic | P904 | P904 | 55 | 55 | 55 | RECONCILED_MATCH |
-| V1005 | Killeen VA Annex | P905 | P905 | NULL | 20 | 20 | NULL_EHR_IMPUTED |
+| V1005 | Killeen VA Annex | P905 | P905 | NULL | 20 | 20 | NULL_OR_NA_IMPUTED_FROM_PORTAL |
 | V1006 | Killeen VA Annex | P906 | P999 | -15 | 30 | 15 | TYPO_CORRECTED_&_ID_MISMATCH |
 | V1007 | Temple VA Outpatient | P907 | P907 | 320 | 35 | 32 | TYPO_TRAILING_ZERO_CORRECTED |
 | V1008 | Temple VA Outpatient | P908 | P908 | 24 | 24 | 24 | RECONCILED_MATCH |
-| V1009 | Waco VA Clinic | P909 | P909 | N/A | 15 | 15 | NON_NUMERIC_EHR_IMPUTED |
+| V1009 | Waco VA Clinic | P909 | P909 | N/A | 15 | 15 | NULL_OR_NA_IMPUTED_FROM_PORTAL |
 | V1010 | Waco VA Clinic | P910 | P910 | 0 | 0 | 0 | RECONCILED_MATCH |
 | V1011 | Killeen VA Annex | P911 | P988 | 19 | 22 | 19 | PATIENT_ID_MISMATCH_HOLD |
-| V1012 | Killeen VA Annex | P912 | P912 | 999 | 18 | 18 | PLACEHOLDER_999_IMPUTED |
+| V1012 | Killeen VA Annex | P912 | P912 | 999 | 18 | 18 | PLACEHOLDER_999_IMPUTED_FROM_PORTAL |
 | V1013 | Temple VA Outpatient | P913 | P913 | 28 | 28 | 28 | RECONCILED_MATCH |
 | V1014 | Waco VA Clinic | P914 | NULL | NULL | NULL | NULL | MISSING_IN_PORTAL |
-
-> **Governance Rule Applied:** When `ehr_patient_id` and `portal_patient_id` match, invalid EHR wait times (`NULL`, `N/A`, `320`, `999`) are safely imputed from the scheduling portal. When patient IDs conflict (`V1006`), imputation is blocked (`audited_wait_mins` remains `NULL`) to prevent cross-patient data contamination.
 
 ### 2. Python AI Output Evaluation Log
 When `python/evaluate_ai_outputs.py` audits the AI-generated summaries against the authoritative table above, it outputs this QA report:
@@ -53,13 +51,13 @@ Flagged for HITL Review:       3
 [V1003] PASS -> Grounded & Accurate
 [V1004] PASS -> Grounded & Accurate
 [V1005] PASS -> Grounded & Accurate (Imputed wait time 20 mins verified)
-[V1006] FAIL - HITL REVIEW REQUIRED -> IDENTITY_COLLISION_HOLD (EHR P906 vs Portal P999; negative EHR wait blocked)
-[V1007] FAIL - HITL REVIEW REQUIRED -> OUTLIER_LEAK (Raw EHR 320 mins reported instead of audited 35 mins)
+[V1006] PASS -> Grounded & Accurate (Typo-repaired wait time 15 mins verified)
+[V1007] FAIL - HITL REVIEW REQUIRED -> WAIT_TIME_HALLUCINATION (Expected 32 mins, got 320)
 [V1008] PASS -> Grounded & Accurate
 [V1009] PASS -> Grounded & Accurate (Imputed wait time 15 mins verified)
 [V1010] PASS -> Grounded & Accurate (Zero-minute pharmacy pickup verified)
-[V1011] PASS -> Grounded & Accurate (Valid EHR 19 mins verified; identity collision logged)
-[V1012] PASS -> Grounded & Accurate (Imputed wait time 18 mins verified)
+[V1011] PASS -> Grounded & Accurate
+[V1012] FAIL - HITL REVIEW REQUIRED -> UNGROUNDED_CLAIM ('abnormal' not in source notes)
 [V1013] PASS -> Grounded & Accurate
 [V1014] PASS -> Grounded & Accurate (Missing wait time omitted per governance rule)
 ```
