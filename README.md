@@ -20,7 +20,7 @@ This project demonstrates an end-to-end analytical and quality assurance workflo
 ### 1. SQL Reconciled Output Table
 After removing duplicate EHR rows (`V1002`) and joining both systems, the SQL query produces this authoritative audit table:
 
-| reconciled_visit_id | clinic_name | patient_id | ehr_wait_mins | portal_wait_mins | authoritative_wait_mins | reconciliation_status |
+| reconciled_visit_id | clinic_name | patient_id | ehr_wait_mins | portal_wait_mins | audited_wait_mins | reconciliation_status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | V1001 | Temple VA Outpatient | P901 | 18 | 18 | 18 | RECONCILED_MATCH |
 | V1002 | Temple VA Outpatient | P902 | 42 | 25 | 42 | WAIT_TIME_DISCREPANCY |
