@@ -5,3 +5,13 @@ V1002,Temple VA Outpatient,P902,2026-10-01,42,Delayed due to lab system outage; 
 V1003,Waco VA Clinic,P903,2026-10-02,12,Physical therapy follow-up; mobility improved 15%.
 V1004,Waco VA Clinic,P904,2026-10-02,55,Urgent walk-in triage; referred to cardiology.
 V1005,Killeen VA Annex,P905,2026-10-03,,Annual wellness exam; no acute complaints.
+V1006,Killeen VA Annex,P906	2026-10-03,-15,Immunization visit; flu shot administered; error in check-in timestamp.
+V1007,Temple VA Outpatient,P907	2026-10-04,320,Optometry consult; prescription updated; system failed to log check-out time.
+V1008,Temple VA Outpatient,P908	2026-10-04,24,Dermatology screening; biopsy taken from left forearm.
+V1008,Temple VA Outpatient,P908	2026-10-04,24,Dermatology screening; biopsy taken from left forearm.
+V1009,Waco VA Clinic,P909,2026-10-05,N/A,Telehealth behavioral health check-in; audio connection verified.
+V1010,Waco VA Clinic,P910,2026-10-05,0,Pharmacy pickup only; no provider consultation required.
+V1011,Killeen VA Annex,P911,2026-10-06,19,Audiology hearing aid fitting; calibration successful.
+V1012,Killeen VA Annex,P912,2026-10-06,999,Lab draw for fasting lipid panel; placeholder value entered by clerk.
+V1013,Temple VA Outpatient,P913,2026-10-07,28,Orthopedic post-op review; cast removed; X-ray clear.
+V1014,Waco VA Clinic,P914,2026-10-07,,Primary care medication reconciliation; dosages adjusted.
