@@ -1,6 +1,30 @@
 # VA Clinic Data Reconciliation & Generative AI Output QA
 
 ## Project Overview
+VA Clinic Data Reconciliation & AI Output QA
+This project focuses on cleaning, validating, and aligning clinic‑level operational data while applying quality assurance to generative AI outputs that assist in summarizing or interpreting that data. The objective is simple—ensure numerical accuracy, eliminate data drift, and maintain operational integrity across VA clinic datasets.
+
+Data Reconciliation:
+The repository demonstrates a workflow for comparing multiple data sources—clinic rosters, schedules, provider lists, and operational metrics—to identify mismatches. Think of it like solving a system of equations: each dataset is a variable, and reconciliation is the process of ensuring all variables satisfy the same constraints.
+
+Generative AI Output QA:
+AI tools can summarize or transform data, but they sometimes hallucinate or misinterpret values. The project outlines a method for verifying AI‑generated text against ground‑truth numerical data, much like checking a student’s work by recalculating each step.
+Operational Context 
+From an intelligence standpoint, the workflow resembles a data validation cycle used in field reporting:
+
+Collect raw inputs from multiple sources.
+Cross‑verify each data point.
+Flag anomalies—anything that deviates from expected patterns.
+Assess AI outputs for accuracy, bias, or missing information.
+Produce a final, verified report suitable for leadership decision‑making.
+This mirrors the discipline of reconciling HUMINT, SIGINT, and GEOINT streams—each source must be checked against the others to avoid operational blind spots.
+
+Why This Matters
+Clinic operations depend on accurate rosters and schedules.
+AI tools can accelerate analysis, but only if their outputs are checked with mathematical rigor.
+Quality assurance protects against incorrect summaries, which could misinform staffing, patient flow, or resource allocation.
+In short: the project strengthens the reliability of both human and machine‑generated information, ensuring the VA’s operational picture remains clear and trustworthy.
+
 This project demonstrates an end-to-end analytical and quality assurance workflow designed for federal healthcare operations:
 1. **Multi-Source Data Reconciliation (SQL):** Deduplicates electronic health record (EHR) logs, reconciles wait-time metrics and patient identifiers against scheduling portal data, repairs invalid/outlier entries via portal imputation, flags cross-system exceptions, and establishes an authoritative baseline.
 2. **Human-in-the-Loop (HITL) AI Output Evaluation (Python):** Audits LLM-generated visit summaries against the authoritative SQL baseline to detect numerical hallucinations, ungrounded clinical claims, and unverified records before release.
